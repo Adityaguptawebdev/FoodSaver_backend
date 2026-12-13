@@ -1,0 +1,31 @@
+name: CI
+
+# WHEN to run: on pushes to main, and on every pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The pipeline only needs to read the code
+permissions:
+  contents: read
+
+# WHAT to run
+jobs:
+  check:
+    runs-on: ubuntu-latest # a fresh Linux machine each time
+    steps:
+      - name: Download the code
+        uses: actions/checkout@v6
+
+      - name: Install Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci # exact versions from package-lock.json
+
+      - name: Test
+        run: npm test
